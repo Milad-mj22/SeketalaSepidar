@@ -34,8 +34,8 @@ def start_scheduler():
     print(f"🌍 Timezone: {IRAN_TIMEZONE}")
     print("=" * 60)
     
-    logger.info("🔄 Starting scheduler...")
-    logger.info(f"📅 Current time (Iran): {current_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    # logger.info("🔄 Starting scheduler...")
+    # logger.info(f"📅 Current time (Iran): {current_time.strftime('%Y-%m-%d %H:%M:%S')}")
     
     try:
         # ایجاد زمان‌بند با Timezone ایران
