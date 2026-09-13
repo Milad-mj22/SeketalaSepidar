@@ -122,7 +122,7 @@ def save_product_order_db(db_connection:DatabaseConnection, formula_id, product_
         #     ORDER BY CostCenterRef
         # """)
         
-        # cost_center =(1,5,'توليدي (آماده سازي)','توليدي (آماده سازي)',1101)
+        cost_center =(1,5,'توليدي (آماده سازي)','توليدي (آماده سازي)',1101)
 
 
 
@@ -155,7 +155,7 @@ def save_product_order_db(db_connection:DatabaseConnection, formula_id, product_
             'Date': now,
             'BaseProductOrderRef': None,
             # 'BaseProductOrderNumber': None,
-            'CostCenterRef': cost_stock,
+            'CostCenterRef': cost_center[0] if cost_center else None,
             # 'CostCenterDLRef': cost_center[1] if cost_center else None,
             # 'CostCenterDLTitle': cost_center[2] if cost_center else None,
             # 'CostCenterDLTitle_En': cost_center[3] if cost_center else None,
