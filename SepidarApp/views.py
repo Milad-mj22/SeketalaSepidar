@@ -1331,14 +1331,14 @@ def change_sl_acc_ref(request):
             sl_account_ref = row[2]
 
             # 3. Only update if SLAccountRef == 786
-            if sl_account_ref == old_sl_account_ref:
-                skipped_records.append({
-                    'InventoryReceiptID': receipt_id,
-                    'Number': number,
-                    'SLAccountRef': sl_account_ref,
-                    'reason': f'SLAccountRef is not {old_sl_account_ref}'
-                })
-                continue
+            # if sl_account_ref == old_sl_account_ref:
+            #     skipped_records.append({
+            #         'InventoryReceiptID': receipt_id,
+            #         'Number': number,
+            #         'SLAccountRef': sl_account_ref,
+            #         'reason': f'SLAccountRef is not {old_sl_account_ref}'
+            #     })
+            #     continue
 
             # 4. Update SLAccountRef to 825 and save
             cursor.execute("""
