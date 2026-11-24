@@ -284,3 +284,11 @@ LOGGING = {
         },
     },
 }
+
+
+
+
+# تنظیمات ارتباط با seketalamanager.ir
+SEKETALAMANAGER_API_URL = 'https://seketalamanager.ir/api/receive-low-stock/'
+SEKETALAMANAGER_API_TOKEN = '_GWw0ajQGT9i1IqVFN2CCM-kDu1pamlbjPz8EBA9wkA'  # توکن API خود را قرار دهید
+SEKETALAMANAGER_API_KEY = '_GWw0ajQGT9i1IqVFN2CCM-kDu1pamlbjPz8EBA9wkA'  # در صورت نیاز
