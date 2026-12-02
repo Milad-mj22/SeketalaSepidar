@@ -362,6 +362,25 @@ def save_inventory_delivery_items_batch(
         all_success = True
         
         for item in items:
+            second_quantity = 0
+            try:
+                sec = item.get('secondary_quantity',0)
+                second_quantity = sec*item.get('withdrawal_amount', 0)
+                quantity = item.get('quantity',0)
+                if sec>0 and quantity>0:
+                    sec = item.get('withdrawal_amount', 0)*(item.get('secondary_quantity',0)/quantity)
+                if quantity<=0:
+                    second_quantity = 0
+                else:
+                    second_quantity = second_quantity/quantity
+                    second_quantity = round(second_quantity,2)
+            except :
+                sec=0
+                pass
+
+            if sec>0:
+                pass
+
             result = save_inventory_delivery_item_db(
                 db_connection=db_connection,
                 inventory_delivery_ref=inventory_delivery_ref,
@@ -371,7 +390,7 @@ def save_inventory_delivery_items_batch(
                 description=item.get('description', default_description),
                 product_order_ref=item.get('product_order_ref', product_order_ref),
                 tracing_ref=item.get('tracing_ref'),
-                secondary_quantity=item.get('secondary_quantity'),
+                secondary_quantity=sec,
                 remaining_quantity=item.get('remaining_quantity'),
                 sl_account_ref=sl_acc_ref,
                 fee=item.get('fee'),
