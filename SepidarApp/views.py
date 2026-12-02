@@ -6,6 +6,7 @@ from django.shortcuts import render
 
 # Create your views here.
 from django.contrib.auth.decorators import login_required
+from collections import defaultdict
 
 from SepidarApp.Steps.save_order import save_multiple_product_orders
 from SepidarApp.models import WarehouseRelation
@@ -1114,6 +1115,23 @@ def get_materials(request):
                 
                 # Convert to array format expected by frontend
                 materials = []
+
+
+
+                grouped_items = {}
+
+                for item in external_items:
+                    code = str(item["code"])
+
+                    if code not in grouped_items:
+                        grouped_items[code] = item.copy()
+                    else:
+                        grouped_items[code]["quantity"] += item["quantity"]
+
+                external_items = list(grouped_items.values())
+
+
+
                 for code, quantity in external_items[0].items():
                     materials.append({
                         'code': code,
